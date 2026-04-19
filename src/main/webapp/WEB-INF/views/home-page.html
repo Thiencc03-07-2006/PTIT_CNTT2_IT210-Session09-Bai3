@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="en" xmlns:th="http://www.thymeleaf.org">
+    <head>
+        <meta charset="UTF-8">
+        <title>Title</title>
+        <style>
+            body {
+                font-family: Arial, sans-serif;
+                transition: background-color 0.5s ease, color 0.5s ease;
+            }
+            .light {
+                background-color: #ffffff;
+                color: #000000;
+            }
+            .dark {
+                background-color: #121212;
+                color: #ffffff;
+            }
+            .container {
+                padding: 20px;
+            }
+            button {
+                padding: 10px 20px;
+                margin-right: 10px;
+                cursor: pointer;
+            }
+        </style>
+    </head>
+    <body th:class="${theme != null ? theme : 'light'}">
+        <div class="container">
+            <h1>Trang chủ RikkeiMall</h1>
+            <p>
+                Theme hiện tại:
+                <b th:text="${theme != null ? theme : 'light'}"></b>
+            </p>
+            <button onclick="changeTheme('light')">Light Mode</button>
+            <button onclick="changeTheme('dark')">Dark Mode</button>
+        </div>
+        <script>
+            function changeTheme(theme) {
+                fetch('/change-theme', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/x-www-form-urlencoded'
+                    },
+                    body: 'theme=' + theme
+                })
+                    .then(response => response.text())
+                    .then(() => {
+                        document.body.className = theme;
+                    })
+                    .catch(err => console.error(err));
+            }
+        </script>
+    </body>
+</html>

@@ -1,0 +1,20 @@
+Lưu được ít nhất 30 ngày
+Tồn tại sau khi tắt trình duyệt
+Cookie là lựa chọn đúng vì:
+Lưu phía client
+Có Max-Age / Expires → sống lâu dài
+Trình duyệt tự gửi lại mỗi request
+Session không phù hợp vì:
+Lưu phía server
+Thường bị xoá khi đóng trình duyệt hoặc timeout
+Không đảm bảo 30 ngày
+
+Biện pháp bảo vệ
+1. HttpOnly = true
+JS không đọc được cookie
+Ngăn document.cookie
+2. Secure = true
+Chỉ gửi qua HTTPS
+3. Validate giá trị
+Chỉ cho phép: "light" hoặc "dark"
+Tránh bị inject
